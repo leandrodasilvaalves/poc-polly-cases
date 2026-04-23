@@ -8,88 +8,94 @@ public static class Case2
 {
     public static void Execute()
     {
-        var value = 0;
+        var breakDuration = TimeSpan.FromSeconds(10);
         DateTime lastTime = DateTime.Now;
 
         var stateProvider = new CircuitBreakerStateProvider();
         var resilience = new ResiliencePipelineBuilder()
             .AddCircuitBreaker(new()
             {
-                FailureRatio = 0.5,
-                SamplingDuration = TimeSpan.FromSeconds(3),
-                ShouldHandle = new PredicateBuilder()
-                    .Handle<ArgumentException>(),
-                BreakDuration = TimeSpan.FromSeconds(10),
+                FailureRatio = 0.05,
+                SamplingDuration = TimeSpan.FromSeconds(10),
+                MinimumThroughput = 3,
+                ShouldHandle = new PredicateBuilder().Handle<ArgumentException>(),
+                BreakDuration = breakDuration,
                 StateProvider = stateProvider,
                 OnOpened = args =>
                 {
-                    Console.WriteLine("[OnOpened] value: {0}, props: {1}", 
-                        value, args.Context.Properties.ToJson());
+                    Console.WriteLine("[OnOpened] State: {0}", stateProvider.CircuitState);
                     return ValueTask.CompletedTask;
                 },
                 OnClosed = args =>
                 {
-                    Console.WriteLine("[OnClosed] value: {0}, props: {1}", 
-                        value, args.Context.Properties.ToJson());
+                    Console.WriteLine("[OnClosed] State: {0}", stateProvider.CircuitState);
                     return ValueTask.CompletedTask;
                 }
             })
             .AddRetry(new()
             {
-                MaxRetryAttempts = 5,    
-                BackoffType = DelayBackoffType.Linear,  
-                Delay = TimeSpan.FromSeconds(2),          
+                MaxRetryAttempts = 2,
+                BackoffType = DelayBackoffType.Constant,
+                Delay = TimeSpan.FromSeconds(2),
                 ShouldHandle = new PredicateBuilder()
                     .Handle<ArgumentException>()
                     .Handle<BrokenCircuitException>(),
                 OnRetry = args =>
                 {
                     var now = DateTime.Now;
-                    if(args.AttemptNumber == 0)
+                    if (args.AttemptNumber == 0)
                     {
-                        lastTime = now;                        
+                        lastTime = now;
                     }
                     var diff = now - lastTime;
 
-                    Console.WriteLine("[OnRetry] value: {0}", value);
-
-                    Console.WriteLine("[OnRetry] now: {0}, last: {1}, diff: {2}", 
-                        now.ToString("HH:mm:ss"), 
-                        lastTime.ToString("HH:mm:ss"), 
+                    Console.WriteLine("[OnRetry] now: {0}, last: {1}, diff: {2}",
+                        now.ToString("HH:mm:ss"),
+                        lastTime.ToString("HH:mm:ss"),
                         diff.Seconds);
 
                     Console.WriteLine("[OnRetry] duration (ms): {0}", args.Duration.TotalMilliseconds);
                     Console.WriteLine("[OnRetry] attempt: {0}", args.AttemptNumber);
                     Console.WriteLine("[OnRetry] exception: {0}", args.Outcome.Exception?.Message);
                     Console.WriteLine("[OnRetry] circuit state: {0}", stateProvider.CircuitState);
+                    Console.WriteLine("");
 
                     lastTime = now;
                     return ValueTask.CompletedTask;
-                }
+                },               
             })
             .Build();
-        
-        
-        resilience.Execute(() =>
+
+        for (int i = 0; i < 10; i++)
         {
             try
             {
-                MyAction(value);
+                resilience.Execute(() => MyAction(i));
             }
-            finally
+            catch (BrokenCircuitException ex)
             {
-                value++;
+                Console.WriteLine("[Closed] Error: {0}", ex.Message);
+                Console.WriteLine("[Circuit] {0}", stateProvider.CircuitState);
+                Console.WriteLine("");
             }
-        });
+            catch (Exception ex)
+            {
+                Console.WriteLine("[Erro] Type: {0}. Something bad here: {1}", 
+                    ex.GetType(), ex.Message);
+                Console.WriteLine("[Circuit] {0}", stateProvider.CircuitState);
+                Console.WriteLine("");
+            }
+        }
     }
 
     static void MyAction(int value)
     {
-        Console.WriteLine($"MyAction: {value}");
-        if (value < 10)
+        if (value % 2 > 0)
             throw new ArgumentException("Wrong value here!");
 
-        Console.WriteLine("{0} - Hello, World!", DateTime.Now.ToString("HH:mm:ss"));
+        Console.WriteLine("{0} - Value: {1}",
+            DateTime.Now.ToString("HH:mm:ss"), value);
+        Console.WriteLine("");
     }
 
     static string ToJson(this object obj) => JsonSerializer.Serialize(obj);
