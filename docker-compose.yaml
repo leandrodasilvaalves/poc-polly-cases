@@ -1,0 +1,8 @@
+services:
+  mockaco:
+    image: natenho/mockaco
+    container_name: mockaco
+    ports:
+      - 5000:5000
+    volumes:
+      - ./Mocks:/app/Mocks:ro

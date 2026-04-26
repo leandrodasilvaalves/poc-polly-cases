@@ -1,0 +1,50 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "api/v1/customers"
+    },
+    "response": {
+        "status": "200",
+        "delay": 0,
+        "body": {
+            "data": [
+                {
+                    "id": "<#= Faker.Random.Guid() #>",
+                    "name": "<#= Faker.Name.FullName() #>",
+                    "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
+                    "city": "<#= Faker.Address.City() #>",
+                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
+                    "registeredAt": "<#= Faker.Date.Past() #>"
+                },
+                {
+                    "id": "<#= Faker.Random.Guid() #>",
+                    "name": "<#= Faker.Name.FullName() #>",
+                    "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
+                    "city": "<#= Faker.Address.City() #>",
+                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
+                    "registeredAt": "<#= Faker.Date.Past() #>"
+                },
+                {
+                    "id": "<#= Faker.Random.Guid() #>",
+                    "name": "<#= Faker.Name.FullName() #>",
+                   "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
+                    "city": "<#= Faker.Address.City() #>",
+                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
+                    "registeredAt": "<#= Faker.Date.Past() #>"
+                },
+                {
+                    "id": "<#= Faker.Random.Guid() #>",
+                    "name": "<#= Faker.Name.FullName() #>",
+                    "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
+                    "city": "<#= Faker.Address.City() #>",
+                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
+                    "registeredAt": "<#= Faker.Date.Past() #>"
+                }
+            ],
+            "count": "4",
+            "page": 1,
+            "nextPage": 1,
+            "totalPages": 1
+        }
+    }
+}
