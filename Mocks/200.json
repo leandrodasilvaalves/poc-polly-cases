@@ -12,33 +12,25 @@
                     "id": "<#= Faker.Random.Guid() #>",
                     "name": "<#= Faker.Name.FullName() #>",
                     "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
-                    "city": "<#= Faker.Address.City() #>",
-                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
-                    "registeredAt": "<#= Faker.Date.Past() #>"
+                    "registeredAt": "<#= Faker.Date.Past().ToString("s") #>"
                 },
                 {
                     "id": "<#= Faker.Random.Guid() #>",
                     "name": "<#= Faker.Name.FullName() #>",
                     "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
-                    "city": "<#= Faker.Address.City() #>",
-                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
-                    "registeredAt": "<#= Faker.Date.Past() #>"
+                    "registeredAt": "<#= Faker.Date.Past().ToString("s") #>"
                 },
                 {
                     "id": "<#= Faker.Random.Guid() #>",
                     "name": "<#= Faker.Name.FullName() #>",
                    "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
-                    "city": "<#= Faker.Address.City() #>",
-                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
-                    "registeredAt": "<#= Faker.Date.Past() #>"
+                    "registeredAt": "<#= Faker.Date.Past().ToString("s") #>"
                 },
                 {
                     "id": "<#= Faker.Random.Guid() #>",
                     "name": "<#= Faker.Name.FullName() #>",
                     "document": "<#= string.Join("", Faker.Random.Digits(11, 0, 9).Select(n => n.ToString())) #>",
-                    "city": "<#= Faker.Address.City() #>",
-                    "phoneNumber": "<#= Faker.Phone.PhoneNumber() #>",
-                    "registeredAt": "<#= Faker.Date.Past() #>"
+                    "registeredAt": "<#= Faker.Date.Past().ToString("s") #>"
                 }
             ],
             "count": "4",

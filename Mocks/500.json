@@ -7,11 +7,6 @@
     "response": {
         "status": "500",
         "delay": 0,
-        "body": {
-            "error":{
-                "code": "SOME_ERROR",
-                "message": "<#= Faker.Lorem.Sentence(5) #>"
-            }
-        }
+        "body": {}
     }
 }
