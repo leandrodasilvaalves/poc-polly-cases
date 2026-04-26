@@ -1,5 +1,9 @@
 using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Polly;
 using Polly.Extensions.Http;
@@ -8,25 +12,25 @@ namespace PocPolly;
 
 public class Case3
 {
-    public static void Execute()
+    public static Task ExecuteAsync()
     {
-        var client = Provider.GetService<ICustomerClient>()!;
-        client.GetAllAsync().Wait();
-    }
-
-    private static IServiceProvider Provider
-    {
-        get
+        var builder = WebApplication.CreateBuilder();
+        builder.Services.AddHttpClient<ICustomerClient, CustomerClient>(client =>
         {
-            var services = new ServiceCollection();
-            services.AddHttpClient<ICustomerClient, CustomerClient>(client =>
-            {
-                client.BaseAddress = new Uri("http://localhost:5000");
-            })
-            .AddPolicyHandler(RetryPolicy);
+            client.BaseAddress = new Uri("http://localhost:5000");
+        })
+        .AddPolicyHandler(RetryPolicy);
 
-            return services.BuildServiceProvider();
-        }
+        var app = builder.Build();
+
+        app.MapGet("/", () => new { version = "1.0.0", app = "Poc.Polly" });
+
+        app.MapGet("/customers", async ([FromQuery] string query, ICustomerClient client) =>
+        {
+            return Results.Ok(await client.GetAllAsync(query));
+        });
+
+        return app.RunAsync("http://localhost:6000");
     }
 
     private static IAsyncPolicy<HttpResponseMessage> RetryPolicy => HttpPolicyExtensions
@@ -44,27 +48,28 @@ public class Case3
         );
 }
 
-
 public record Customer(Guid Id, string Name, string Document, DateTime RegisteredAt);
 public record CustomerData(List<Customer> Data, int Count, int Page, int NextPage, int TotalPages);
 
 public interface ICustomerClient
 {
-    Task GetAllAsync();
+    Task<CustomerData?> GetAllAsync(string query);
 }
 
 public class CustomerClient(HttpClient httpClient) : ICustomerClient
 {
     private readonly HttpClient _httpClient = httpClient;
 
-    public async Task GetAllAsync()
+    public async Task<CustomerData?> GetAllAsync(string foo)
     {
         var response = await _httpClient
-            .GetFromJsonAsync<CustomerData>("api/v1/customers?foo=bar");
+            .GetFromJsonAsync<CustomerData>($"api/v1/customers?q={foo}");
 
         Console.WriteLine("timpestamp: [{0}], data: {1}",
             DateTime.Now.ToString("s"),
             JsonSerializer.Serialize(response));
+
+        return response;
     }
 }
 

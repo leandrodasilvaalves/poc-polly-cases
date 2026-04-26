@@ -2,7 +2,7 @@
     "request": {
         "method": "GET",
         "route": "api/v1/customers",
-        "condition": "<#= Request.Query["foo"] == "bar" #>"
+        "condition": "<#= Request.Query["q"] == "retry" #>"
     },
     "response": {
         "status": "500",
