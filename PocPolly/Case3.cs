@@ -1,5 +1,4 @@
 using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -19,7 +18,8 @@ public class Case3
         {
             client.BaseAddress = new Uri("http://localhost:5000");
         })
-        .AddPolicyHandler(RetryPolicy);
+        .AddPolicyHandler(RetryPolicy)
+        .AddPolicyHandler(CircuitBreakPolicy);
 
         var app = builder.Build();
 
@@ -41,11 +41,30 @@ public class Case3
                 var statusCode = response.Result.StatusCode;
                 var message = response.Result.ReasonPhrase;
                 Console.WriteLine("Retry: {0}, StatusCode: {1}, Message: {2}", retry, statusCode, message);
-                Console.WriteLine("Now: {0}, TimeStamp: {1}", DateTime.Now.ToString("HH:mm:ss"), span);
+                Console.WriteLine("Now: {0}, TimeStamp: {1}", DateTime.Now.ToString("T"), span);
                 Console.WriteLine("");
                 Console.WriteLine("");
             }
         );
+
+    private static IAsyncPolicy<HttpResponseMessage> CircuitBreakPolicy => HttpPolicyExtensions
+        .HandleTransientHttpError()
+        .CircuitBreakerAsync(3, TimeSpan.FromSeconds(10),
+        onBreak: (ex, span) =>
+        {
+            Console.WriteLine("[onBreak] - Now: {0}, TimeStamp: {1}",
+                DateTime.Now.ToString("T"), span);
+        },
+        onHalfOpen: () =>
+        {
+            Console.WriteLine("[onHalfOpen] - Now: {0}", 
+                DateTime.Now.ToString("T"));
+        },
+        onReset: () =>
+        {
+            Console.WriteLine("[onReset] - Now: {0}", 
+                DateTime.Now.ToString("T"));
+        });
 }
 
 public record Customer(Guid Id, string Name, string Document, DateTime RegisteredAt);
@@ -72,4 +91,3 @@ public class CustomerClient(HttpClient httpClient) : ICustomerClient
         return response;
     }
 }
-
