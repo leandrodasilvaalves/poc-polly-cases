@@ -6,3 +6,16 @@ services:
       - 5000:5000
     volumes:
       - ./Mocks:/app/Mocks:ro
+
+  grafana-lgtm:
+    image: grafana/otel-lgtm:0.6.0
+    container_name: grafana-otel-lgtm
+    ports:
+      - 3100:3000 # UI
+      - 4327:4317 # grpc collector
+      - 4328:4318 # http collector
+    environment:
+      - OTEL_METRIC_EXPORT_INTERVAL=1000
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_DISABLE_LOGIN_FORM=true

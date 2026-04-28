@@ -5,6 +5,8 @@ VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PocPolly", "PocPolly\PocPolly.csproj", "{99B73879-F0D0-46B3-BF81-9EC34E1FC332}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BasicOtel", "BasicOtel\BasicOtel.csproj", "{5D40BE45-B634-46A6-9A98-8DED104E9F6A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{99B73879-F0D0-46B3-BF81-9EC34E1FC332}.Release|x64.Build.0 = Release|Any CPU
 		{99B73879-F0D0-46B3-BF81-9EC34E1FC332}.Release|x86.ActiveCfg = Release|Any CPU
 		{99B73879-F0D0-46B3-BF81-9EC34E1FC332}.Release|x86.Build.0 = Release|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Debug|x64.Build.0 = Debug|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Debug|x86.Build.0 = Debug|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Release|x64.ActiveCfg = Release|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Release|x64.Build.0 = Release|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Release|x86.ActiveCfg = Release|Any CPU
+		{5D40BE45-B634-46A6-9A98-8DED104E9F6A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

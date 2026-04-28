@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using System.Text.Json;
+using BasicOtel;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -14,6 +15,13 @@ public class Case3
     public static Task ExecuteAsync()
     {
         var builder = WebApplication.CreateBuilder();
+        builder.AddOtel(x =>
+        {
+            x.ServiceName = "PocPolly.Case3";
+            x.Endpoint = "http://localhost";
+            x.Port = 4328;
+        });
+
         builder.Services.AddHttpClient<ICustomerClient, CustomerClient>(client =>
         {
             client.BaseAddress = new Uri("http://localhost:5000");
@@ -23,7 +31,7 @@ public class Case3
 
         var app = builder.Build();
 
-        app.MapGet("/", () => new { version = "1.0.0", app = "Poc.Polly" });
+        app.MapGet("/", () => new { version = "1.0.0", app = "PocPolly.Case3" });
 
         app.MapGet("/customers", async ([FromQuery] string query, ICustomerClient client) =>
         {
@@ -49,7 +57,7 @@ public class Case3
 
     private static IAsyncPolicy<HttpResponseMessage> CircuitBreakPolicy => HttpPolicyExtensions
         .HandleTransientHttpError()
-        .CircuitBreakerAsync(3, TimeSpan.FromSeconds(10),
+        .CircuitBreakerAsync(3, TimeSpan.FromSeconds(30),
         onBreak: (ex, span) =>
         {
             Console.WriteLine("[onBreak] - Now: {0}, TimeStamp: {1}",
@@ -57,12 +65,12 @@ public class Case3
         },
         onHalfOpen: () =>
         {
-            Console.WriteLine("[onHalfOpen] - Now: {0}", 
+            Console.WriteLine("[onHalfOpen] - Now: {0}",
                 DateTime.Now.ToString("T"));
         },
         onReset: () =>
         {
-            Console.WriteLine("[onReset] - Now: {0}", 
+            Console.WriteLine("[onReset] - Now: {0}",
                 DateTime.Now.ToString("T"));
         });
 }
