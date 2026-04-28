@@ -103,6 +103,7 @@ O objetivo deste repositório é demonstrar o uso de Polly para criar políticas
 - OpenTelemetry
 - Docker
 - Grafana
+- Mockaco
 
 ## Contribuindo
 
