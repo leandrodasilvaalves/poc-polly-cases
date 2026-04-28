@@ -1,6 +1,23 @@
 # Estudo básico de Polly
 
-## Retry
+Este repositório é um estudo de casos usando Polly para implementar resiliência em aplicações .NET. Ele explora conceitos como Retry e Circuit Breaker, demonstrando como lidar com falhas transitórias e melhorar a estabilidade de sistemas distribuídos.
+
+## Índice
+
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Conceitos Implementados](#conceitos-implementados)
+- [Como Executar](#como-executar)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Contribuindo](#contribuindo)
+- [Licença](#licença)
+
+## Sobre o Projeto
+
+O objetivo deste repositório é demonstrar o uso de Polly para criar políticas de resiliência, como tentativas automáticas (Retry) e interrupção de circuitos (Circuit Breaker). Ele também inclui integração com OpenTelemetry para rastreamento e monitoramento.
+
+## Conceitos Implementados
+
+### Retry
 
 1. **`MaxRetryAttempts`**:
    - Define o número máximo de tentativas de repetição antes de desistir.
@@ -31,7 +48,7 @@
    - Exemplo: Retornar um atraso maior se o Circuit Breaker estiver aberto.
 
 
-## Circuit Break
+### Circuit Break
 
 1. **`FailureRatio`**:
    - Define a porcentagem mínima de falhas (em relação ao total de chamadas) necessária para abrir o circuito.
@@ -64,7 +81,33 @@
    - Permite acessar o estado atual do Circuit Breaker (`Closed`, `Open`, `HalfOpen`).
 
 
-# Referências:
-- https://dotnetfiddle.net/hCuFwq?utm_source=substack&utm_medium=email&utm_campaign=polly-retry-circuit-breaker-timeout-policywrap-in-
-- https://www.pollydocs.org/strategies/retry.html
-- https://www.pollydocs.org/strategies/circuit-breaker.html
+## Como Executar
+
+### Para criar o grafana local
+1. Certifique-se de ter o Docker instalado.
+2. Execute o comando:
+   ```bash
+   docker-compose up -d
+   ```
+3. Acesse a aplicação em `http://localhost:6000`.
+
+### Executando a aplicação
+```bash
+    dotnet run --project ./PocPolly/PocPolly.csproj
+```
+
+## Tecnologias Utilizadas
+
+- .NET 10.0
+- Polly
+- OpenTelemetry
+- Docker
+- Grafana
+
+## Contribuindo
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e enviar pull requests.
+
+## Licença
+
+Este projeto está licenciado sob a [MIT License](LICENSE).
