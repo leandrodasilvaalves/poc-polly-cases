@@ -80,17 +80,17 @@ public record CustomerData(List<Customer> Data, int Count, int Page, int NextPag
 
 public interface ICustomerClient
 {
-    Task<CustomerData?> GetAllAsync(string query);
+    Task<CustomerData?> GetAllAsync(string query, int delay = 0);
 }
 
 public class CustomerClient(HttpClient httpClient) : ICustomerClient
 {
     private readonly HttpClient _httpClient = httpClient;
 
-    public async Task<CustomerData?> GetAllAsync(string foo)
+    public async Task<CustomerData?> GetAllAsync(string query, int delay = 0)
     {
         var response = await _httpClient
-            .GetFromJsonAsync<CustomerData>($"api/v1/customers?q={foo}");
+            .GetFromJsonAsync<CustomerData>($"api/v1/customers?q={query}&delay={delay}");
 
         Console.WriteLine("timpestamp: [{0}], data: {1}",
             DateTime.Now.ToString("s"),

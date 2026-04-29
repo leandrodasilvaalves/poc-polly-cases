@@ -5,7 +5,7 @@
     },
     "response": {
         "status": "200",
-        "delay": 0,
+        "delay": <#= int.TryParse(Request.Query["delay"], out var delay) ? delay : 0 #>,
         "body": {
             "data": [
                 {
